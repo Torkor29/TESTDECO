@@ -1,0 +1,1 @@
+export const SearchBar = ({ value, onChange }: { value: string; onChange: (v: string) => void }) => <input value={value} onChange={(e) => onChange(e.target.value)} placeholder="Rechercher..." className="w-full rounded border p-2" />;

@@ -1,0 +1,1 @@
+export const ItemCard = ({ item }: { item: any }) => <div className="bg-white border rounded p-3"><h3 className="font-medium">{item.title}</h3><p className="text-sm text-slate-500">{item.shortDescription}</p><div className="text-xs mt-2">⭐ Favori · ✅ Acheté · + Pack · Tags</div></div>;

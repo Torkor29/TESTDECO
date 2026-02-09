@@ -1,0 +1,22 @@
+{
+  "name": "@testdeco/worker",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "lint": "echo 'no lint worker'",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@testdeco/shared": "workspace:*",
+    "@prisma/client": "^6.1.0",
+    "bullmq": "^5.34.0",
+    "cheerio": "^1.0.0",
+    "ioredis": "^5.4.2",
+    "playwright": "^1.49.1"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.8"
+  }
+}
