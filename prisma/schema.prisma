@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Item {
+  id               String   @id @default(cuid())
+  url              String   @unique
+  sourceDomain     String
+  sourceId         String?
+  title            String
+  shortDescription String?
+  longDescription  String?
+  images           String[] @db.Text
+  price            Float?
+  currency         String?
+  availability     String?
+  dimensionsText   String?
+  dimensionsParsed Json?
+  colors           String[]
+  materials        String[]
+  notes            String?
+  storageLocation  String?
+  isFavorite       Boolean  @default(false)
+  isPurchased      Boolean  @default(false)
+  purchasedAt      DateTime?
+  purchasedPrice   Float?
+  quantity         Int      @default(1)
+  uniqueKey        String   @unique
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  itemTags  ItemTag[]
+  packItems PackItem[]
+  source    Source?   @relation(fields: [sourceId], references: [id])
+}
+
+model Tag {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  color     String?
+  createdAt DateTime @default(now())
+  itemTags  ItemTag[]
+}
+
+model ItemTag {
+  itemId String
+  tagId  String
+  item   Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  tag    Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([itemId, tagId])
+}
+
+model Pack {
+  id            String   @id @default(cuid())
+  name          String
+  theme         String?
+  description   String?
+  paletteColors String[]
+  budgetTarget  Float?
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  items         PackItem[]
+}
+
+model PackItem {
+  packId        String
+  itemId        String
+  quantity      Int     @default(1)
+  overrideNotes String?
+  pack          Pack    @relation(fields: [packId], references: [id], onDelete: Cascade)
+  item          Item    @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@id([packId, itemId])
+}
+
+model Source {
+  id              String   @id @default(cuid())
+  name            String
+  domain          String   @unique
+  baseUrl         String?
+  mode            String   @default("AUTO")
+  sitemapUrl      String?
+  categoryUrls    String[] @db.Text
+  includePatterns String[] @db.Text
+  excludePatterns String[] @db.Text
+  respectRobots   Boolean  @default(true)
+  maxPages        Int      @default(500)
+  rateLimitRps    Float    @default(1.0)
+  enabled         Boolean  @default(true)
+  lastScanAt      DateTime?
+  lastIngestAt    DateTime?
+  meta            Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  items Item[]
+}
+
+model JobRun {
+  id         String   @id @default(cuid())
+  type       String
+  status     String   @default("queued")
+  input      Json?
+  output     Json?
+  error      String?
+  startedAt  DateTime?
+  finishedAt DateTime?
+  createdAt  DateTime @default(now())
+}
